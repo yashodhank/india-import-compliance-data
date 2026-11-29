@@ -10,31 +10,31 @@
  "bis-scheme1": {
   "changed_on": "2026-11-29",
   "checked_on": "2026-11-29",
-  "sha256": "6e24630cde744b6f00d88ade5c44b3c2f6c720a1eccc666b102bf1af292e3fd1",
+  "sha256": "97363d452a4a903c0e8f191f397004bb764f52c73fee2a43e3d0bd3bc946195a",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-1/?lang=en"
  },
  "bis-scheme2": {
   "changed_on": "2026-11-29",
   "checked_on": "2026-11-29",
-  "sha256": "3aa33097147cd79174f4614e258fb4b788ef26a8b602f689bfdc79e25cf17149",
+  "sha256": "5be5f33d05868dcb77edd5f6dddbbfb585a6d1296e6f463ea2b27c57b468f36e",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en"
  },
  "bis-scheme4": {
   "changed_on": "2026-11-29",
   "checked_on": "2026-11-29",
-  "sha256": "13a11375080419c677129e59a2e0cf5da526110dbc0beb8664451b02fd70e5bf",
+  "sha256": "2fd7984890fcfedbe0ec318212a23690ec95e46a41470699e7fc05c436af74ad",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-4/?lang=en"
  },
  "bis-schemex": {
   "changed_on": "2026-11-29",
   "checked_on": "2026-11-29",
-  "sha256": "aa0d2113e0c90107510ec2ee3956c791c85d969c6d2b99c398962953181b7667",
+  "sha256": "af790fc91a81a9d7ddfead9a98491c8e416869d2e79205c8ee3554ec7adaa2b6",
   "url": "https://www.bis.gov.in/products-under-compulsory-certification-scheme-x/?lang=en"
  },
  "bis-upcoming": {
   "changed_on": "2026-11-29",
   "checked_on": "2026-11-29",
-  "sha256": "856e98d2681d77a1273f90a7987e456b5bb489c680a4a2e85f0fe9af15cfd3a2",
+  "sha256": "6eb5aebbac02885896bfd96e9e283f8d5c3066aa6194a49ad0f7d64016e3cd73",
   "url": "https://www.bis.gov.in/upcoming-qcos-notified-and-due-for-implementation/?lang=en"
  },
  "crs": {
