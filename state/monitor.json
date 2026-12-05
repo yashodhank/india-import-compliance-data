@@ -8,33 +8,33 @@
   "url": "https://www.bis.gov.in/wp-content/uploads/2024/11/List-of-Products-Under-Simplified-Procedure.pdf"
  },
  "bis-scheme1": {
-  "changed_on": "2026-12-04",
-  "checked_on": "2026-12-04",
-  "sha256": "69c49061864bbf95892b4fb22e7dce48b39a8ff797d89ffd9ae6a4b8a79ce656",
+  "changed_on": "2026-12-05",
+  "checked_on": "2026-12-05",
+  "sha256": "aab37115cb9a74a7678febddba4c26b82a668103e01ec4a62cedaa5c4af0ff5d",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-1/?lang=en"
  },
  "bis-scheme2": {
   "changed_on": "2026-12-05",
   "checked_on": "2026-12-05",
-  "sha256": "d2c95f9cea519165da86dd369c7f573def00f16adbe5c03c380086a7693c4ca6",
+  "sha256": "86e30333eeef048a10443fa94b4f7809b44841ea549c5fe85a00d35adfbf774b",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en"
  },
  "bis-scheme4": {
   "changed_on": "2026-12-05",
   "checked_on": "2026-12-05",
-  "sha256": "8be282f55dff5887e2d73552332289b333f4755d7de2830a391e0def442ad22c",
+  "sha256": "d0cb10db73ecf58fbb3f275afc0b21c9121942ffbcd7d0b25b26167511bc7630",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-4/?lang=en"
  },
  "bis-schemex": {
   "changed_on": "2026-12-05",
   "checked_on": "2026-12-05",
-  "sha256": "484f87566f77c14c37c6c72743f024b8512269f1f2220a92ad3e519342306984",
+  "sha256": "3f3b7ed2a6acc19213f3b90dc25599754d4ebc38a25e37283d2c7505e92f311d",
   "url": "https://www.bis.gov.in/products-under-compulsory-certification-scheme-x/?lang=en"
  },
  "bis-upcoming": {
   "changed_on": "2026-12-05",
   "checked_on": "2026-12-05",
-  "sha256": "bf660b59605e514cfaeaf0e63665a664843784788b2ac8fa4ba2d6ac1b9f8841",
+  "sha256": "0d63ffd36895f3748df573586258f99ba3e4d8abb00b2744146dd30224d0b99f",
   "url": "https://www.bis.gov.in/upcoming-qcos-notified-and-due-for-implementation/?lang=en"
  },
  "crs": {
