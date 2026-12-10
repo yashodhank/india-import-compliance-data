@@ -25,7 +25,7 @@ import traceback
 
 from pipeline import adapters as A
 from pipeline import fallback as FB
-from pipeline import derived, itchs, measures, qco_register
+from pipeline import derived, itchs, measures, qco_gazette, qco_register
 from pipeline import refresh_diff as rd
 from pipeline import sources as S
 
@@ -214,42 +214,48 @@ def keep_stale(ctx, summary, source_id, out, err):
     return current
 
 
-def _norm_is(code):
-    return re.sub(r'\s+', '', (code or '').upper().replace('IS', ''))
-
-
 def reconcile_upcoming(ctx, current, new, summary):
-    """A product that leaves the upcoming list is explained, not dropped silently.
-    - its IS code is now in Scheme-I (data/bis/isi_qco.csv as fetched in this run): the order came into force; the row goes and the changelog says so;
-    - the same IS code + product is still listed (BIS de-duplicated its own list, e.g. two serials of one product collapsing to one): nothing is lost;
-    - otherwise BIS edited the list and left no trace: the row is kept, with ' | source_removed <date>' in its notes, so consumers do not lose a product."""
-    have = {(_norm_is(r['is_codes']), r['product_name'].strip().lower()) for r in new}
+    """Retire only exact active Scheme-I matches with a reached deadline.
+
+    Unknown omissions stay flagged. Codes alone are not adequate evidence:
+    household appliance rows share a standard, and Scheme I can list future
+    products as active. A reviewed Gazette match supplies the later tier dates.
+    """
+    out = 'data/bis/qco_upcoming.csv'
+    key = qco_gazette.key
     b = ctx.stage.files.get('data/bis/isi_qco.csv') or read_file(ctx.root, 'data/bis/isi_qco.csv') or b''
-    in_force = {_norm_is(r['is_codes']) for r in csv.DictReader(io.StringIO(b.decode('utf-8'), newline=''))}
-    notes, kept = [], []
-    n_cur, n_new = collections.Counter(), collections.Counter()
+    scheme_stale = summary.get('lists', {}).get('data/bis/isi_qco.csv', {}).get('stale', False)
+    active = set() if scheme_stale else {
+        key(r) for r in csv.DictReader(io.StringIO(b.decode('utf-8'), newline='')) if r.get('status') == 'active'}
+    counts = collections.Counter(key(r) for r in current if 'source_removed' not in r['notes'])
+    seen = collections.Counter(map(key, new))
+    notes, kept, accounted = [], [], 0
+    for k, count in counts.items():
+        if 0 < seen[k] < count:
+            accounted += count - seen[k]
+            notes.append('%s (%s): BIS consolidated %d identical product/standard entries to %d' % (k[1], k[0], count, seen[k]))
     for r in current:
-        n_cur[(_norm_is(r['is_codes']), r['product_name'].strip().lower())] += 1
-    for r in new:
-        n_new[(_norm_is(r['is_codes']), r['product_name'].strip().lower())] += 1
-    for r in current:
-        k = (_norm_is(r['is_codes']), r['product_name'].strip().lower())
-        if n_new[k] and n_cur[k] > n_new[k]:
-            notes.append('%s (%s): listed %d times before, %d now (BIS de-duplicated its own list); one row kept' % (r['product_name'], r['is_codes'], n_cur[k], n_new[k]))
-            n_cur[k] = 0  # said once
-    for r in current:
-        key = (_norm_is(r['is_codes']), r['product_name'].strip().lower())
-        if key in have:
+        k = key(r)
+        if seen[k]:
             continue
-        if key[0] in in_force:
-            notes.append('%s (%s): now in force, listed in Scheme-I' % (r['product_name'], r['is_codes']))
-        else:
-            if 'source_removed' not in r['notes']:
-                r = dict(r, notes=r['notes'] + ' | source_removed ' + ctx.today)
-            kept.append(r)
-            notes.append('%s (%s): no longer on the source page and not in Scheme-I; kept, flagged source_removed %s' % (r['product_name'], r['is_codes'], ctx.today))
+        dates = qco_gazette.reviewed_dates(r)
+        deadline = dates[-1] if dates else qco_gazette.upcoming_date(r['notes'], qco_register.find_dates)
+        if k[0] and k in active and deadline and deadline <= ctx.today:
+            accounted += 'source_removed' not in r['notes']
+            notes.append('%s (%s): exact active Scheme-I match; listed implementation date reached' % (r['product_name'], r['is_codes']))
+            continue
+        if 'source_removed' not in r['notes']:
+            r = dict(r, notes=r['notes'] + ' | source_removed ' + ctx.today)
+        kept.append(r)
+        notes.append('%s (%s): no verified transition; kept and flagged source_removed' % (r['product_name'], r['is_codes']))
+    # Measure unexpected loss against the previous source population, not
+    # carried rows. New products cannot hide unrelated missing identities.
+    matched = sum(min(count, seen[k]) for k, count in counts.items())
+    if matched + accounted < sum(counts.values()) * SHRINK_LIMIT:
+        raise Failure('%s: %d of %d prior rows matched or had verified removals; unexplained shrink, keeping the last good file' %
+                      (out, matched + accounted, sum(counts.values())))
     if notes:
-        summary.setdefault('explained', {})['data/bis/qco_upcoming.csv'] = notes
+        summary.setdefault('explained', {})[out] = notes
     return new + kept
 
 
@@ -309,9 +315,15 @@ def run_list(ctx, spec, summary, prov):
         raise Failure('%s: parsed %d rows, the source has %d' % (out, len(parsed.rows), parsed.source_rows))
     current = read_rows(ctx.root, out)
     new = [{c: r.get(c, '') for c in cols} for r in parsed.rows]
-    if spec['id'] == 'bis-upcoming' and current:
-        new = reconcile_upcoming(ctx, current, new, summary)
-    if current is not None and len(new) < len(current) * SHRINK_LIMIT:
+    if spec['id'] == 'bis-upcoming':
+        new = [qco_gazette.apply(r, parsed.page_date, qco_register.find_dates) for r in new]
+        if current:
+            try:
+                new = reconcile_upcoming(ctx, current, new, summary)
+            except Failure:
+                ctx.debug(spec['id'], body)
+                raise
+    elif current is not None and len(new) < len(current) * SHRINK_LIMIT:
         raise Failure('%s: %d rows against %d before (more than %d%% below); keeping the last good file' % (out, len(new), len(current), int((1 - SHRINK_LIMIT) * 100)))
     unchanged = False
     if current is not None and same_rows(new, current) and not ctx.offline:
