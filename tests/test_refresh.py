@@ -249,8 +249,8 @@ class UpcomingReconcileTest(unittest.TestCase):
         root = tempfile.mkdtemp(prefix='icd-')
         self.addCleanup(shutil.rmtree, root, True)
         ctx = rf.Ctx(root, '2026-10-22', False, None, False)
-        ctx.stage.put('data/bis/isi_qco.csv', b'product_name,is_codes\nWrought Aluminium Utensils,IS 1660:2024\n')
-        current = [self.row('Wrought Aluminium Utensils', 'IS 1660:2024'), self.row('Pliers', '3650:1981', 'serial 28'), self.row('Pliers', '3650:1981', 'serial 31'),
+        ctx.stage.put('data/bis/isi_qco.csv', b'product_name,is_codes,status\nWrought Aluminium Utensils,IS 1660:2024,active\n')
+        current = [self.row('Wrought Aluminium Utensils', 'IS 1660:2024', 'Enforcement date: 01 October 2026'), self.row('Pliers', '3650:1981', 'serial 28'), self.row('Pliers', '3650:1981', 'serial 31'),
                    self.row('Vanished', 'IS 9999')]
         new = [self.row('Pliers', '3650:1981', 'serial 26')]
         summary = {}
@@ -258,9 +258,9 @@ class UpcomingReconcileTest(unittest.TestCase):
         self.assertEqual(['Pliers', 'Vanished'], [r['product_name'] for r in out])
         self.assertTrue(out[1]['notes'].endswith('| source_removed 2026-10-22'))
         notes = summary['explained']['data/bis/qco_upcoming.csv']
-        self.assertTrue(any('now in force' in n and '1660' in n for n in notes))
+        self.assertTrue(any('exact active Scheme-I match' in n and '1660' in n for n in notes))
         self.assertTrue(any('source_removed' in n and 'Vanished' in n for n in notes))
-        self.assertTrue(any('de-duplicated' in n and 'Pliers' in n for n in notes))
+        self.assertTrue(any('consolidated' in n and 'pliers' in n for n in notes))
         self.assertEqual(out, rf.reconcile_upcoming(ctx, out, new, {}), 'stable on the next run')
 
 

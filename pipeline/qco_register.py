@@ -24,6 +24,8 @@ import io
 import re
 import unicodedata
 
+from pipeline import qco_gazette
+
 MONTHS = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
 DATE_NAMED = re.compile(r'(\d{1,2})\s*(?:st|nd|rd|th)?[\s\-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?[\s\-]*(\d{4})', re.I)
 DATE_NUM = re.compile(r'(?<!\d)(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})(?!\d)')
@@ -154,6 +156,11 @@ def build(data, scheme1_page, gazette):
         return s
 
     # ---- Scheme-I list: rows with the same QCO text are one record
+    upcoming = rd(data, 'qco_upcoming.csv')
+    # Scheme I is an inventory, not an effective-date authority. An active
+    # label for a reviewed, superseded product must not conflict with the
+    # Gazette-backed upcoming record. Keep the raw Scheme-I inventory intact.
+    gazette_upcoming = {qco_gazette.key(r) for r in upcoming if qco_gazette.reviewed_dates(r)}
     rows = rd(data, 'isi_qco.csv')
     full = scheme1_fulltext(scheme1_page)
 
@@ -169,6 +176,8 @@ def build(data, scheme1_page, gazette):
 
     groups = collections.OrderedDict()
     for i, r in enumerate(rows, start=2):  # csv line number, header is line 1
+        if r['status'] == 'active' and qco_gazette.key(r) in gazette_upcoming:
+            continue
         key = re.sub(r'[^a-z0-9]+', '', clean(body_of(r)).lower())
         groups.setdefault(key, []).append((i, r))
     for key, members in groups.items():
@@ -206,19 +215,24 @@ def build(data, scheme1_page, gazette):
                          'sector': r['group'], 'enforcement_date': '', 'source_file': 'isi_qco.csv', 'source_row': i})
 
     # ---- Upcoming list: one record per row, its own enforcement date
-    for i, r in enumerate(rd(data, 'qco_upcoming.csv'), start=2):
+    for i, r in enumerate(upcoming, start=2):
         m = re.search(r'Enforcement date:\s*(.+?)\s*(?:\||$)', r['notes'])
         dates = find_dates(m.group(1)) if m else []
         iso = dates[0][2] if dates else ''
         slug = slug_for(slugify(r['product_name']))
         ministry = re.sub(r'\s*/\s*BIS\s*$', '', r['authority']).strip()
         text = ('Enforcement date: ' + m.group(1).strip()) if m else r['notes']
-        ev.append({'slug': slug, 'seq': 1, 'date': iso, 'kind': 'enforcement', 'text': text, 'source_file': 'qco_upcoming.csv', 'source_row': i,
-                   'source_url': r['source_url'], 'retrieved_on': r['retrieved_on']})
+        reviewed = qco_gazette.reviewed_dates(r)
+        source = qco_gazette.URL if reviewed else r['source_url']
+        dates_and_labels = [(date, '%s: implementation for %s' % (qco_gazette.ORDER, tier)) for tier, date in zip(qco_gazette.TIERS, reviewed)]
+        for seq, (date, label) in enumerate(dates_and_labels or [(iso, text)], start=1):
+            ev.append({'slug': slug, 'seq': seq, 'date': date, 'kind': 'enforcement', 'text': label, 'source_file': 'qco_upcoming.csv', 'source_row': i,
+                       'source_url': source, 'retrieved_on': r['retrieved_on']})
         reg.append({'slug': slug, 'list': 'qco_upcoming', 'list_serial': (re.search(r'List serial (\d+)', r['notes']) or [None, ''])[1],
                     'title': r['product_name'], 'ministry': ministry, 'sector': '', 'state': 'notified', 'extended': 'false', 'rescinded': 'false',
-                    'is_codes': r['is_codes'], 'history_truncated': 'false', 'product_count': 1, 'first_date': iso, 'latest_date': iso, 'source_file': 'qco_upcoming.csv',
-                    'source_url': r['source_url'], 'retrieved_on': r['retrieved_on'], 'source_rows': str(i), 'pdf_urls': '', 'gazette_pdf_sha256': ''})
+                    'is_codes': r['is_codes'], 'history_truncated': 'false', 'product_count': 1, 'first_date': iso, 'latest_date': reviewed[-1] if reviewed else iso, 'source_file': 'qco_upcoming.csv',
+                    'source_url': source, 'retrieved_on': r['retrieved_on'], 'source_rows': str(i), 'pdf_urls': qco_gazette.URL if reviewed else '',
+                    'gazette_pdf_sha256': gazette.get(qco_gazette.URL, '') if reviewed else ''})
         prod.append({'slug': slug, 'product_name': r['product_name'], 'is_codes': r['is_codes'], 'status': r['status'], 'sector': '',
                      'enforcement_date': iso, 'source_file': 'qco_upcoming.csv', 'source_row': i})
 
