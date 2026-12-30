@@ -3,49 +3,49 @@
  "bee-voluntary": {},
  "bis-option2": {
   "changed_on": "2026-10-27",
-  "checked_on": "2026-12-29",
+  "checked_on": "2026-12-30",
   "sha256": "51c1ae487dcac929579c6680e5bd0e3030b9adec2afbcb78fc999a0724c9f9c5",
   "url": "https://www.bis.gov.in/wp-content/uploads/2024/11/List-of-Products-Under-Simplified-Procedure.pdf"
  },
  "bis-scheme1": {
-  "changed_on": "2026-12-29",
-  "checked_on": "2026-12-29",
-  "sha256": "321fb85fb76a554f9a19309022d6cedb499ca82e62e96b8398c0024a925734e1",
+  "changed_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "sha256": "b534121acc38678252840c5b7b4ac2b7c93c3ce49927861c11ad75cd143c03d3",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-1/?lang=en"
  },
  "bis-scheme2": {
-  "changed_on": "2026-12-29",
-  "checked_on": "2026-12-29",
-  "sha256": "0e89b0e25fb6ba6337edec4079df28fe69674db127f4da1d4c2fecfb182a5032",
+  "changed_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "sha256": "7bcfeadb90b8d4a58ab9f27f242336744c458502d966c5eac6967f2a9d6b993b",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en"
  },
  "bis-scheme4": {
-  "changed_on": "2026-12-29",
-  "checked_on": "2026-12-29",
-  "sha256": "c8d6ebef2648e753f09ac75330a6fbbfb7790edc2f61f39bb642bb6941be5232",
+  "changed_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "sha256": "ef3073573db86d9579fbf7fc26cf4f275501a7dbd5a05db40c950637f9320a30",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-4/?lang=en"
  },
  "bis-schemex": {
-  "changed_on": "2026-12-29",
-  "checked_on": "2026-12-29",
-  "sha256": "57ad581ef64ab73a4ef32cab7aed59363517110d01b83483d235a01a0ff2c0ee",
+  "changed_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "sha256": "f9427ff2e8b56c3299b06b3ec1a0212e06b8f5c75f982e20c29e65061a763c97",
   "url": "https://www.bis.gov.in/products-under-compulsory-certification-scheme-x/?lang=en"
  },
  "bis-upcoming": {
-  "changed_on": "2026-12-29",
-  "checked_on": "2026-12-29",
-  "sha256": "014497aac9db3fae178feb3632dfe24cb4cf0fb6e5f92dcd411df39240ab1225",
+  "changed_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "sha256": "5ad6d89cb11e368d9f51a84d7bb06c4cd44f4b5dff6ff25a1b33f0979fdc5036",
   "url": "https://www.bis.gov.in/upcoming-qcos-notified-and-due-for-implementation/?lang=en"
  },
  "crs": {
   "changed_on": "2026-11-23",
-  "checked_on": "2026-12-29",
+  "checked_on": "2026-12-30",
   "sha256": "d278e7cb643fb017df67c17c0e4ccc01136c12c098052e93570ba373cd842eb5",
   "url": "https://www.crsbis.in/BIS/products-bis.do"
  },
  "tec-mtcte": {
   "changed_on": "2026-11-14",
-  "checked_on": "2026-12-29",
+  "checked_on": "2026-12-30",
   "sha256": "61770f27af642fe9bf98cfcc4d690b0fb61886cfec215116c1e82ed972aa6cd5",
   "url": "https://mtcte.tec.gov.in/filedownload?name=downloadDocument_ProductsList.pdf"
  }
