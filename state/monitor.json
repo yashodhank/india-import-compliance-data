@@ -10,31 +10,31 @@
  "bis-scheme1": {
   "changed_on": "2027-01-02",
   "checked_on": "2027-01-02",
-  "sha256": "afdcabdac41cfbf7ff88f61feeff4d28e10a0122c48c605ab1d1e61d56fd05bd",
+  "sha256": "726f6f93609187b784e2deabf9009c1612103ba420c91d07d5e1953c23e9f919",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-1/?lang=en"
  },
  "bis-scheme2": {
   "changed_on": "2027-01-02",
   "checked_on": "2027-01-02",
-  "sha256": "fafecfcc4bc3612ec33c2e742b80cccb351f3de7f8efc7045886c954e6ff4d8b",
+  "sha256": "29d776d5d2f0f55d900f10bb55199937a5f91fe66f9d6e52e5a9194e27f6c0e6",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en"
  },
  "bis-scheme4": {
   "changed_on": "2027-01-02",
   "checked_on": "2027-01-02",
-  "sha256": "efef41c74b1b616dc22fc3e97dcdfbd0f150628fbf58f972a9c1f2dee7be1154",
+  "sha256": "1124e3f1942fb919e9b023e33b4a2671b08cd6aeaa66b514781625e7dbdb1d73",
   "url": "https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-4/?lang=en"
  },
  "bis-schemex": {
   "changed_on": "2027-01-02",
   "checked_on": "2027-01-02",
-  "sha256": "b9f8b1c0a35fe8c3161b5a22b4f99c01db76038cb42437ba8e4d1117e714da40",
+  "sha256": "6a56d1f5aa20ebc0ecbb8ed923d2aa983f7566ed5d3a122788738f3faefb889a",
   "url": "https://www.bis.gov.in/products-under-compulsory-certification-scheme-x/?lang=en"
  },
  "bis-upcoming": {
   "changed_on": "2027-01-02",
   "checked_on": "2027-01-02",
-  "sha256": "33f66cfb7081c2d159576f4284b96df75652b5ee7624d70a030638e74dad281f",
+  "sha256": "3bdcbf8bf3fc2ddaddfe277adc813899040212f74c45b1f0cf81329ad98b8622",
   "url": "https://www.bis.gov.in/upcoming-qcos-notified-and-due-for-implementation/?lang=en"
  },
  "crs": {
@@ -45,7 +45,7 @@
  },
  "tec-mtcte": {
   "changed_on": "2026-11-14",
-  "checked_on": "2027-01-01",
+  "checked_on": "2027-01-02",
   "sha256": "61770f27af642fe9bf98cfcc4d690b0fb61886cfec215116c1e82ed972aa6cd5",
   "url": "https://mtcte.tec.gov.in/filedownload?name=downloadDocument_ProductsList.pdf"
  }
